@@ -15,21 +15,18 @@ const resources = {
   }
 };
 
-let i18nInstance;
+const i18nInstance = i18n.createInstance();
 
-if (!i18nInstance) {
-  i18nInstance = i18n
-    .createInstance()
-    .use(Backend)
-    .use(LanguageDetector)
-    .use(initReactI18next)
-    .init({
-      resources,
-      debug: process.env.NODE_ENV !== 'production',
-      fallbackLng: 'en',
-      supportedLngs: ['en', 'ru', 'en-US', 'ru-RU'],
-      initImmediate: false
-    });
-}
+i18nInstance
+  .use(Backend)
+  .use(LanguageDetector)
+  .use(initReactI18next)
+  .init({
+    resources,
+    debug: process.env.NODE_ENV !== 'production',
+    fallbackLng: 'en',
+    supportedLngs: ['en', 'ru', 'en-US', 'ru-RU'],
+    initImmediate: false
+  });
 
 export default i18nInstance;

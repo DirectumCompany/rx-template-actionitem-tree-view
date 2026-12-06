@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import * as clientRX from '../../../api/action-items.client';
 import type { ITask } from '../types';
 
@@ -10,6 +11,7 @@ interface IUseTreeDataResult {
 }
 
 export function useTreeData(entityId: number): IUseTreeDataResult {
+  const { t } = useTranslation();
   const [data, setData] = useState<ITask | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [isLoading, setIsLoading] = useState(false);
@@ -22,13 +24,13 @@ export function useTreeData(entityId: number): IUseTreeDataResult {
       setData(value);
       setError(null);
     } catch (err) {
-      setError('Не удалось загрузить данные дерева');
+      setError(t('tree.loadError'));
       // eslint-disable-next-line no-console
       console.error('Ошибка загрузки дерева:', err);
     } finally {
       setIsLoading(false);
     }
-  }, [entityId]);
+  }, [entityId, t]);
 
   useEffect(() => {
     void fetchData();

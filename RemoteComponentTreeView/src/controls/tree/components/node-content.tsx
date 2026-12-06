@@ -1,5 +1,6 @@
 import React, { useMemo } from 'react';
 import { Card, Tag, Typography } from 'antd';
+import { useTranslation } from 'react-i18next';
 
 import { STATUS_CONFIG } from '../../../utils/constants';
 import type { ITask } from '../../tree/types';
@@ -16,6 +17,7 @@ interface INodeContentProps {
 }
 
 export const NodeContent: React.FC<INodeContentProps> = ({ nodeDatum, entityId }) => {
+  const { t } = useTranslation();
   const { attributes, name } = nodeDatum;
 
   const statusKey = useMemo(
@@ -45,7 +47,7 @@ export const NodeContent: React.FC<INodeContentProps> = ({ nodeDatum, entityId }
           {/* Исполнитель */}
           <div className='node-content__row'>
             <Text type='secondary' className='node-content__label'>
-              Исполнитель:
+              {t('tree.assignee')}
             </Text>
             <Text strong={true} className='node-content__value'>
               {attributes.Assignee}
@@ -55,7 +57,7 @@ export const NodeContent: React.FC<INodeContentProps> = ({ nodeDatum, entityId }
           {/* Срок */}
           <div className='node-content__row'>
             <Text type='secondary' className='node-content__label'>
-              Срок:
+              {t('tree.deadline')}
             </Text>
             <Tag color='blue' className='node-content__deadline'>
               {attributes.Deadline}

@@ -2,6 +2,14 @@
   "gantt": {
     "title": "Диаграмма Ганта"
   },
+  "tree": {
+    "loading": "Загрузка...",
+    "empty": "Нет данных",
+    "error": "Ошибка: {{message}}",
+    "loadError": "Не удалось загрузить данные дерева",
+    "assignee": "Исполнитель:",
+    "deadline": "Срок:"
+  },
   "stringControl": {
     "label": "Содержание"
   },

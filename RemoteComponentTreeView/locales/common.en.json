@@ -2,6 +2,14 @@
   "gantt": {
     "title": "Gantt diagram"
   },
+  "tree": {
+    "loading": "Loading...",
+    "empty": "No data",
+    "error": "Error: {{message}}",
+    "loadError": "Failed to load tree data",
+    "assignee": "Assignee:",
+    "deadline": "Deadline:"
+  },
   "stringControl": {
     "label": "Subject"
   },
