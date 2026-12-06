@@ -30,6 +30,5 @@ export type StatusKey =
   | 'Aborted';
 
 export interface IStatusStyle {
-  border: string;
   icon: string | null;
 }

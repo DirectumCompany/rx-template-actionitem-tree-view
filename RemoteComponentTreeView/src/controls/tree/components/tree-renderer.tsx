@@ -1,7 +1,8 @@
 import React, { useCallback, useLayoutEffect, useRef, useState } from 'react';
 import Tree, { type CustomNodeElementProps } from 'react-d3-tree';
-import { NodeContent } from './node-content';
 import type { ITask } from '../types';
+import { NodeContent } from './node-content';
+import './tree-renderer.css';
 
 interface ITreeRendererProps {
   data: ITask;
@@ -44,7 +45,7 @@ export const TreeRenderer: React.FC<ITreeRendererProps> = ({ data, entityId }) =
   );
 
   return (
-    <div ref={containerRef} style={{ width: '100%', height: '100%' }}>
+    <div ref={containerRef} className='tree-renderer'>
       <Tree
         data={data}
         orientation="vertical"
