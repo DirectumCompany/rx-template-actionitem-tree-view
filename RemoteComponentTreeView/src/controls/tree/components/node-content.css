@@ -52,10 +52,14 @@
 }
 
 .node-content__label {
+  flex: 0 0 auto;
   font-size: 12px;
+  white-space: nowrap;
 }
 
 .node-content__value {
+  flex: 1 1 auto;
+  min-width: 0;
   overflow: hidden;
   font-size: 12px;
   white-space: nowrap;
@@ -64,6 +68,7 @@
 
 .node-content__deadline {
   margin-inline-end: 0;
+  flex: 0 0 auto;
 }
 
 .node-content__status-icon {
